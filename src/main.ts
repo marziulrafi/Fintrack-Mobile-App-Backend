@@ -1,4 +1,14 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 
-NestFactory.create(AppModule).then((app) => app.listen(3000));
+async function bootstrap(): Promise<void> {
+  const app = await NestFactory.create(AppModule);
+
+  app.setGlobalPrefix('api');
+
+  const port = Number(process.env.PORT ?? 3000);
+  await app.listen(port);
+  console.log(`API listening on port ${port}.`);
+}
+
+void bootstrap();
